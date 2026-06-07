@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechShop — Produits</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #050510; --violet: #a855f7; --blue: #00d4ff; --pink: #ff3c7e; --text: #f5f5f7; --muted: #9ca3af; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--primary); min-height: 100vh; overflow-x: hidden; }
+        body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 20% 20%, rgba(168,85,247,0.18), transparent 40%), radial-gradient(circle at 80% 10%, rgba(0,212,255,0.13), transparent 40%), radial-gradient(circle at 50% 80%, rgba(255,60,126,0.10), transparent 40%); }
+        nav { background: rgba(5,5,16,0.65); backdrop-filter: blur(25px); border-bottom: 1px solid rgba(0,212,255,0.15); display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; position: sticky; top: 0; z-index: 100; width: 100%; }
+        .logo { text-decoration: none; font-size: 32px; font-weight: 800; color: white; font-family: 'Syne', sans-serif; }
+        .logo span { color: #00d4ff; text-shadow: 0 0 15px rgba(0,212,255,.7); }
+        nav ul { display: flex; align-items: center; gap: 30px; list-style: none; }
+        nav ul li a { text-decoration: none; color: white; font-size: 16px; font-weight: 500; transition: 0.3s; }
+        nav ul li a:hover, nav ul li a.active { color: #00d4ff; }
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .btn-login { color: white; text-decoration: none; transition: 0.3s; }
+        .btn-login:hover { color: #00d4ff; }
+        .btn-panier { background: linear-gradient(135deg, #a855f7, #ff3c7e); padding: 10px 18px; border-radius: 12px; text-decoration: none; color: white; font-weight: 600; box-shadow: 0 0 20px rgba(168,85,247,.4); transition: 0.3s; }
+        .btn-panier:hover { transform: translateY(-3px); box-shadow: 0 0 20px rgba(0,212,255,.5), 0 0 40px rgba(168,85,247,.4); }
+        .page-header { padding: 80px 60px 40px; text-align: center; }
+        .page-header h1 { font-family: 'Syne', sans-serif; font-size: 64px; font-weight: 800; margin-bottom: 16px; }
+        .page-header h1 span { color: #00d4ff; text-shadow: 0 0 25px rgba(0,212,255,.8); }
+        .page-header p { font-size: 18px; color: var(--muted); }
+        .filter-bar { display: flex; align-items: center; justify-content: center; gap: 20px; padding: 30px 60px 50px; flex-wrap: wrap; }
+        .filter-btn { position: relative; padding: 14px 36px; border-radius: 6px; border: 2px solid transparent; background: transparent; color: var(--text); font-size: 16px; font-weight: 700; font-family: 'Syne', sans-serif; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; overflow: hidden; transition: color 0.4s ease; z-index: 0; }
+        .filter-btn[data-target="pc"]     { border-color: #00d4ff; color: #00d4ff; }
+        .filter-btn[data-target="phones"] { border-color: #a855f7; color: #a855f7; }
+        .filter-btn[data-target="electro"]{ border-color: #ff3c7e; color: #ff3c7e; }
+        .filter-btn::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 0%; transition: height 0.35s cubic-bezier(0.23, 1, 0.32, 1); z-index: -1; }
+        .filter-btn[data-target="pc"]::before     { background: #00d4ff; }
+        .filter-btn[data-target="phones"]::before { background: #a855f7; }
+        .filter-btn[data-target="electro"]::before{ background: #ff3c7e; }
+        .filter-btn:hover::before, .filter-btn.active::before { height: 100%; }
+        .filter-btn:hover, .filter-btn.active { color: #ffffff; }
+        .filter-btn[data-target="pc"].active     { box-shadow: 0 0 25px rgba(0,212,255,0.5); }
+        .filter-btn[data-target="phones"].active { box-shadow: 0 0 25px rgba(168,85,247,0.5); }
+        .filter-btn[data-target="electro"].active{ box-shadow: 0 0 25px rgba(255,60,126,0.5); }
+        .cat-section { padding: 20px 60px 80px; }
+        .cat-section-header { display: flex; align-items: center; gap: 20px; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid rgba(168,85,247,0.2); }
+        .cat-section-icon { font-size: 44px; }
+        .cat-section-title { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; }
+        .cat-section-title span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); font-family: 'DM Sans', sans-serif; margin-top: 4px; }
+        .cat-line { flex: 1; height: 1px; background: linear-gradient(to right, rgba(168,85,247,0.5), transparent); }
+        .section-divider { margin: 0 60px 60px; height: 1px; background: linear-gradient(to right, transparent, rgba(168,85,247,0.3), transparent); }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 30px; }
+        .product-card { background: rgba(12,12,25,0.80); border: 1px solid rgba(168,85,247,0.15); backdrop-filter: blur(20px); border-radius: 24px; transition: 0.35s cubic-bezier(0.23, 1, 0.32, 1); position: relative; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; }
+        .product-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #a855f7, #00d4ff, #ff3c7e); opacity: 0; transition: 0.3s; }
+        .product-card:hover { transform: translateY(-10px); border-color: rgba(0,212,255,0.45); box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(0,212,255,.2), 0 0 60px rgba(168,85,247,.12); }
+        .product-card:hover::before { opacity: 1; }
+        .product-img-wrap { width: 100%; height: 210px; background: rgba(10,10,26,0.9); display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 24px 24px 0 0; }
+        .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        #phones .product-img-wrap img, #electro .product-img-wrap img { object-fit: contain; padding: 12px; }
+        .product-card:hover .product-img-wrap img { transform: scale(1.07); }
+        .product-img-wrap .emoji-fallback { font-size: 80px; }
+        .product-badge { position: absolute; top: 14px; right: 14px; padding: 5px 13px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; z-index: 2; text-transform: uppercase; }
+        .badge-new   { background: rgba(0,212,255,0.15); border: 1px solid rgba(0,212,255,0.5); color: #00d4ff; }
+        .badge-promo { background: rgba(255,60,126,0.15); border: 1px solid rgba(255,60,126,0.5); color: #ff3c7e; }
+        .badge-top   { background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.5); color: #c084fc; }
+        .badge-pro   { background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.4); color: #fbbf24; }
+        .product-body { padding: 22px 24px 24px; flex: 1; display: flex; flex-direction: column; }
+        .product-brand { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #00d4ff; margin-bottom: 6px; opacity: 0.85; }
+        .product-name { font-size: 20px; font-weight: 800; font-family: 'Syne', sans-serif; margin-bottom: 10px; line-height: 1.2; }
+        .product-desc-full { font-size: 13.5px; color: #c0c0d0; line-height: 1.65; margin-bottom: 16px; border-left: 2px solid rgba(168,85,247,0.35); padding-left: 12px; }
+        .product-specs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+        .spec-tag { padding: 4px 11px; border-radius: 8px; background: rgba(168,85,247,0.08); border: 1px solid rgba(168,85,247,0.22); font-size: 11.5px; color: #c084fc; font-weight: 500; }
+        .spec-tag.blue { background: rgba(0,212,255,0.08); border-color: rgba(0,212,255,0.2); color: #67e8f9; }
+        .spec-tag.pink { background: rgba(255,60,126,0.08); border-color: rgba(255,60,126,0.2); color: #fb7185; }
+        .product-rating { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+        .stars { color: #fbbf24; font-size: 14px; letter-spacing: 1px; }
+        .rating-count { font-size: 12px; color: var(--muted); }
+        .price-block { margin-top: auto; background: rgba(0,0,0,0.25); border: 1px solid rgba(168,85,247,0.15); border-radius: 16px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .price-left { display: flex; flex-direction: column; gap: 3px; }
+        .price-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+        .price-main { font-size: 24px; font-weight: 800; font-family: 'Syne', sans-serif; background: linear-gradient(135deg, #ffffff, #a0c4ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
+        .price-old { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+        .price-save { display: inline-block; font-size: 11px; font-weight: 700; color: #ff3c7e; background: rgba(255,60,126,0.1); border-radius: 6px; padding: 2px 7px; margin-top: 2px; }
+        .btn-add { width: 48px; height: 48px; border: none; border-radius: 14px; flex-shrink: 0; background: linear-gradient(135deg, #a855f7, #00d4ff); color: white; font-size: 24px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(168,85,247,0.35); }
+        .btn-add:hover { transform: scale(1.1) rotate(90deg); box-shadow: 0 0 25px rgba(0,212,255,0.5); }
+        .card-divider { height: 1px; background: rgba(168,85,247,0.12); margin: 0 0 16px 0; }
+        .promo-banner { margin: 20px 60px 80px; padding: 60px; border-radius: 30px; background: linear-gradient(135deg, rgba(15,15,35,.85), rgba(5,15,40,.85)); border: 1px solid rgba(168,85,247,.25); text-align: center; }
+        .promo-banner h2 { font-size: 52px; font-family: 'Syne', sans-serif; margin-bottom: 12px; }
+        .promo-banner h2 span { color: #ff3c7e; text-shadow: 0 0 20px rgba(255,60,126,.6); }
+        .promo-banner p { color: var(--muted); font-size: 18px; }
+        footer { background: rgba(5,5,16,.75); backdrop-filter: blur(15px); text-align: center; padding: 30px; border-top: 1px solid rgba(168,85,247,0.1); }
+        footer p { color: #aaa; }
+        .toast { position: fixed; bottom: 30px; right: 30px; background: linear-gradient(135deg, rgba(12,12,25,0.97), rgba(20,10,40,0.97)); border: 1px solid rgba(0,212,255,0.4); color: white; padding: 16px 24px; border-radius: 16px; font-size: 15px; font-weight: 500; box-shadow: 0 0 30px rgba(0,212,255,.2); transform: translateY(100px); opacity: 0; transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 999; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .modal-overlay { position: fixed; inset: 0; z-index: 500; background: rgba(2,2,15,0.88); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .modal-overlay.open { opacity: 1; pointer-events: all; }
+        .modal { background: linear-gradient(135deg, rgba(12,12,28,0.98), rgba(8,8,22,0.98)); border: 1px solid rgba(168,85,247,0.3); border-radius: 28px; width: 100%; max-width: 900px; max-height: 90vh; overflow-y: auto; box-shadow: 0 0 80px rgba(168,85,247,0.2), 0 0 40px rgba(0,212,255,0.1); transform: scale(0.92) translateY(30px); transition: transform 0.35s cubic-bezier(0.23,1,0.32,1); position: relative; }
+        .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+        .modal-close { position: absolute; top: 18px; right: 20px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: white; width: 38px; height: 38px; border-radius: 50%; font-size: 20px; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .modal-close:hover { background: rgba(255,60,126,0.2); border-color: #ff3c7e; color: #ff3c7e; }
+        .modal-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+        .modal-img-side { background: rgba(10,10,26,0.9); border-radius: 28px 0 0 28px; display: flex; align-items: center; justify-content: center; min-height: 420px; overflow: hidden; position: relative; }
+        .modal-img-side::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(168,85,247,0.08), transparent 70%); }
+        .modal-img-side img { width: 100%; height: 100%; object-fit: contain; padding: 20px; border-radius: 28px 0 0 28px; }
+        .modal-img-side .modal-emoji { font-size: 110px; }
+        .modal-info-side { padding: 36px 36px 36px 32px; display: flex; flex-direction: column; gap: 16px; }
+        .modal-badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+        .modal-brand { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #00d4ff; }
+        .modal-name { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; line-height: 1.15; }
+        .modal-rating { display: flex; align-items: center; gap: 8px; }
+        .modal-rating .stars { color: #fbbf24; font-size: 16px; }
+        .modal-rating span { font-size: 13px; color: var(--muted); }
+        .modal-desc { font-size: 14px; color: #c0c0d0; line-height: 1.7; border-left: 2px solid rgba(168,85,247,0.4); padding-left: 14px; }
+        .modal-specs { display: flex; flex-wrap: wrap; gap: 7px; }
+        .modal-divider { height: 1px; background: rgba(168,85,247,0.15); }
+        .modal-price-row { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+        .modal-price-main { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; background: linear-gradient(135deg, #fff, #a0c4ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
+        .modal-price-old { font-size: 16px; color: var(--muted); text-decoration: line-through; padding-bottom: 4px; }
+        .modal-price-save { font-size: 12px; font-weight: 700; color: #ff3c7e; background: rgba(255,60,126,0.12); border-radius: 8px; padding: 3px 10px; }
+        .modal-qty-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .qty-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+        .qty-control { display: flex; align-items: center; background: rgba(0,0,0,0.3); border: 1px solid rgba(168,85,247,0.3); border-radius: 14px; overflow: hidden; }
+        .qty-btn { width: 40px; height: 40px; border: none; background: transparent; color: white; font-size: 20px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; }
+        .qty-btn:hover { background: rgba(168,85,247,0.2); color: #a855f7; }
+        .qty-val { width: 44px; text-align: center; font-size: 17px; font-weight: 700; color: white; background: transparent; border: none; outline: none; font-family: 'Syne', sans-serif; }
+        .modal-btn-cart { width: 100%; padding: 16px; border: none; border-radius: 16px; background: linear-gradient(135deg, #a855f7, #ff3c7e, #00d4ff); color: white; font-size: 17px; font-weight: 700; font-family: 'Syne', sans-serif; cursor: pointer; transition: 0.3s; box-shadow: 0 8px 30px rgba(168,85,247,0.35); }
+        .modal-btn-cart:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(168,85,247,0.5), 0 0 30px rgba(0,212,255,0.3); }
+        .modal::-webkit-scrollbar { width: 6px; }
+        .modal::-webkit-scrollbar-track { background: transparent; }
+        .modal::-webkit-scrollbar-thumb { background: rgba(168,85,247,0.3); border-radius: 3px; }
+        @media (max-width: 700px) {
+            .modal-inner { grid-template-columns: 1fr; }
+            .modal-img-side { min-height: 220px; border-radius: 28px 28px 0 0; }
+            .modal-img-side img { border-radius: 28px 28px 0 0; }
+            .modal-info-side { padding: 24px; }
+            .modal-name { font-size: 22px; }
+            nav { padding: 16px 20px; }
+            .page-header { padding: 40px 20px 20px; }
+            .page-header h1 { font-size: 36px; }
+            .cat-section { padding: 20px 20px 60px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="../index.html" class="logo">Tech<span>Shop</span></a>
+    <ul>
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="script_produit_corrige.html" class="active">Produits</a></li>
+        <li><a href="connexion (1).html">Connexion</a></li>
+        <li><a href="inscription.html">Inscription</a></li>
+    </ul>
+    <div class="nav-right">
+        <a href="connexion (1).html" class="btn-login">Se connecter</a>
+        <a href="commande.html" class="btn-panier">🛒 Panier <span id="cart-count">0</span></a>
+    </div>
+</nav>
+
+<div class="page-header">
+    <h1>Tous nos <span>Produits</span></h1>
+    <p>Découvrez notre sélection tech haut de gamme — PC, smartphones & électroménager</p>
+</div>
+
+<div class="filter-bar">
+    <button class="filter-btn active" data-target="pc">💻 PC & ORDINATEURS</button>
+    <button class="filter-btn" data-target="phones">📱 TÉLÉPHONES</button>
+    <button class="filter-btn" data-target="electro">🏠 ÉLECTROMÉNAGER</button>
+</div>
+
+<!-- ══════════ PC & ORDINATEURS ══════════ -->
+<section class="cat-section" id="pc">
+    <div class="cat-section-header">
+        <div class="cat-section-icon">💻</div>
+        <div class="cat-section-title">PC & Ordinateurs <span>Laptops gaming, ultrabooks et workstations</span></div>
+        <div class="cat-line"></div>
+    </div>
+    <div class="products-grid">
+
+        <div class="product-card">
+            <span class="product-badge badge-top">TOP VENTE</span>
+            <div class="product-img-wrap"><img src="asus-rog.jpg" alt="ASUS ROG Strix G18"></div>
+            <div class="product-body">
+                <div class="product-brand">ASUS ROG</div>
+                <div class="product-name">ROG Strix G18</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.9 (312 avis)</span></div>
+                <div class="product-desc-full">Bestiale et sans compromis, la ROG Strix G18 embarque la RTX 4070 et un processeur Intel Core i9 de 13ème génération. Avec son écran 18" 240Hz QHD et son système de refroidissement tri-ventilateur, elle domine tous les jeux en ultra sans sourciller.</div>
+                <div class="product-specs"><span class="spec-tag blue">RTX 4070</span><span class="spec-tag">Intel Core i9</span><span class="spec-tag">32 Go DDR5</span><span class="spec-tag blue">2 To SSD NVMe</span><span class="spec-tag">18" QHD 240Hz</span><span class="spec-tag pink">RGB Aura Sync</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">285 000 DA</span></div>
+                    <button class="btn-add" data-prix="285000" data-img="asus-rog.jpg" onclick="addToCart('ASUS ROG Strix G18', 285000, 'asus-rog.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-new">NOUVEAU</span>
+            <div class="product-img-wrap"><img src="asus-tuf.jpg" alt="ASUS TUF Gaming A15"></div>
+            <div class="product-body">
+                <div class="product-brand">ASUS TUF</div>
+                <div class="product-name">TUF Gaming A15</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.7 (198 avis)</span></div>
+                <div class="product-desc-full">Robuste et endurant, le TUF Gaming A15 est certifié MIL-STD-810H pour résister aux chocs et aux températures extrêmes. Son système de refroidissement Self-Cleaning 2.0 assure des performances stables en session prolongée.</div>
+                <div class="product-specs"><span class="spec-tag blue">RTX 4060</span><span class="spec-tag">AMD Ryzen 9</span><span class="spec-tag">16 Go DDR5</span><span class="spec-tag">512 Go SSD</span><span class="spec-tag blue">144 Hz FHD</span><span class="spec-tag pink">MIL-STD-810H</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">195 000 DA</span></div>
+                    <button class="btn-add" data-prix="195000" data-img="asus-tuf.jpg" onclick="addToCart('ASUS TUF Gaming A15', 195000, 'asus-tuf.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img-wrap"><img src="asus-vivobook-blue.jpg" alt="ASUS Vivobook 15 X1504"></div>
+            <div class="product-body">
+                <div class="product-brand">ASUS Vivobook</div>
+                <div class="product-name">Vivobook 15 X1504</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.5 (243 avis)</span></div>
+                <div class="product-desc-full">L'allié du quotidien par excellence. Le Vivobook 15 offre un écran NanoEdge aux bordures ultra-fines. Sa finition Quiet Blue lui donne un look moderne. Léger à 1.7 kg avec une autonomie de 10 heures.</div>
+                <div class="product-specs"><span class="spec-tag">Intel Core i5</span><span class="spec-tag">8 Go RAM</span><span class="spec-tag blue">512 Go SSD</span><span class="spec-tag">15.6" FHD</span><span class="spec-tag">1.7 kg</span><span class="spec-tag pink">10h autonomie</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">89 000 DA</span></div>
+                    <button class="btn-add" data-prix="89000" data-img="asus-vivobook-blue.jpg" onclick="addToCart('ASUS Vivobook 15 X1504', 89000, 'asus-vivobook-blue.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-promo">-10%</span>
+            <div class="product-img-wrap"><img src="asus-vivobook-silver.jpg" alt="ASUS Vivobook 15 OLED"></div>
+            <div class="product-body">
+                <div class="product-brand">ASUS Vivobook</div>
+                <div class="product-name">Vivobook 15 OLED</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.8 (176 avis)</span></div>
+                <div class="product-desc-full">Découvrez la magie du display OLED dans un format ultraportable. Couverture 100% DCI-P3, luminosité 600 nits. L'Intel Core i7 de 13ème génération offre des performances fluides pour la création de contenu.</div>
+                <div class="product-specs"><span class="spec-tag">Intel Core i7</span><span class="spec-tag">16 Go RAM</span><span class="spec-tag blue">1 To SSD</span><span class="spec-tag pink">OLED 600nits</span><span class="spec-tag">100% DCI-P3</span><span class="spec-tag">1.6 kg</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix barré</span><span class="price-old">115 000 DA</span><span class="price-main">103 000 DA</span><span class="price-save">Économisez 12 000 DA</span></div>
+                    <button class="btn-add" data-prix="103000" data-img="asus-vivobook-silver.jpg" onclick="addToCart('ASUS Vivobook 15 OLED', 103000, 'asus-vivobook-silver.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img-wrap"><img src="asus-vivobook16x.jpg" alt="ASUS Vivobook 16X"></div>
+            <div class="product-body">
+                <div class="product-brand">ASUS Vivobook</div>
+                <div class="product-name">Vivobook 16X</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.6 (134 avis)</span></div>
+                <div class="product-desc-full">Le grand format pensé pour les créatifs. Son écran 16" WUXGA offre un espace de travail généreux pour le montage vidéo, le design graphique ou la modélisation 3D.</div>
+                <div class="product-specs"><span class="spec-tag">Intel Core i7</span><span class="spec-tag">16 Go DDR4</span><span class="spec-tag blue">512 Go SSD</span><span class="spec-tag">NVIDIA MX550</span><span class="spec-tag blue">16" WUXGA</span><span class="spec-tag">2 kg</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">118 000 DA</span></div>
+                    <button class="btn-add" data-prix="118000" data-img="asus-vivobook16x.jpg" onclick="addToCart('ASUS Vivobook 16X', 118000, 'asus-vivobook16x.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-pro">PRO</span>
+            <div class="product-img-wrap"><img src="asus-expertbook-front.jpg" alt="ASUS ExpertBook B1 B1502"></div>
+            <div class="product-body">
+                <div class="product-brand">ASUS ExpertBook</div>
+                <div class="product-name">ExpertBook B1 B1502</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.6 (89 avis)</span></div>
+                <div class="product-desc-full">Conçu pour les professionnels, l'ExpertBook B1 bénéficie d'une certification MIL-STD-810H. Sa batterie supporte jusqu'à 11 heures. Compatible TPM 2.0 pour une sécurité maximale.</div>
+                <div class="product-specs"><span class="spec-tag">Intel Core i5</span><span class="spec-tag">8 Go DDR4</span><span class="spec-tag blue">256 Go SSD</span><span class="spec-tag">15.6" FHD</span><span class="spec-tag pink">11h autonomie</span><span class="spec-tag">TPM 2.0</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">78 000 DA</span></div>
+                    <button class="btn-add" data-prix="78000" data-img="asus-expertbook-front.jpg" onclick="addToCart('ASUS ExpertBook B1 B1502', 78000, 'asus-expertbook-front.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-promo">-15%</span>
+            <div class="product-img-wrap"><img src="asus-vivobook-S14-flip.jpg" alt="ASUS Vivobook S 14 Flip"></div>
+            <div class="product-body">
+                <div class="product-brand">ASUS Vivobook</div>
+                <div class="product-name">Vivobook S 14 Flip</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.5 (112 avis)</span></div>
+                <div class="product-desc-full">L'élégance made in ASUS. Le Vivobook S 14 allie finesse (16 mm) et performance. Châssis aluminium argent brossé premium. Idéal pour les étudiants et les professionnels en déplacement.</div>
+                <div class="product-specs"><span class="spec-tag">Intel Core i5</span><span class="spec-tag">8 Go RAM</span><span class="spec-tag blue">512 Go SSD</span><span class="spec-tag blue">14" FHD</span><span class="spec-tag">16 mm slim</span><span class="spec-tag pink">1.5 kg</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix barré</span><span class="price-old">92 000 DA</span><span class="price-main">78 000 DA</span><span class="price-save">Économisez 14 000 DA</span></div>
+                    <button class="btn-add" data-prix="78000" data-img="asus-vivobook-S14-flip.jpg" onclick="addToCart('ASUS Vivobook S 14 Flip', 78000, 'asus-vivobook-S14-flip.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-promo">BON PLAN</span>
+            <div class="product-img-wrap"><img src="hp-255.jpg" alt="HP 255 G9"></div>
+            <div class="product-body">
+                <div class="product-brand">HP</div>
+                <div class="product-name">HP 255 G9</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.4 (267 avis)</span></div>
+                <div class="product-desc-full">La référence HP pour les besoins bureautiques. AMD Ryzen 5 avec graphique Radeon intégré. Écran antireflet Full HD qui réduit la fatigue oculaire lors des longues sessions de travail.</div>
+                <div class="product-specs"><span class="spec-tag">AMD Ryzen 5</span><span class="spec-tag">8 Go DDR4</span><span class="spec-tag blue">256 Go SSD</span><span class="spec-tag">15.6" FHD</span><span class="spec-tag">Antireflet</span><span class="spec-tag pink">Windows 11</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">58 000 DA</span></div>
+                    <button class="btn-add" data-prix="58000" data-img="hp-255.jpg" onclick="addToCart('HP 255 G9', 58000, 'hp-255.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-pro">PREMIUM</span>
+            <div class="product-img-wrap" style="background:#0d0d1a;"><img src="MDE64ABA--600x600.webp" alt="MacBook Pro M3 14"></div>
+            <div class="product-body">
+                <div class="product-brand">Apple</div>
+                <div class="product-name">MacBook Pro M3 14"</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">5.0 (521 avis)</span></div>
+                <div class="product-desc-full">La référence absolue du laptop professionnel. La puce M3 avec GPU 10 cœurs. Écran Liquid Retina XDR 1000 nits. Autonomie record de 18 heures.</div>
+                <div class="product-specs"><span class="spec-tag pink">Puce Apple M3</span><span class="spec-tag">18 Go RAM unifiée</span><span class="spec-tag blue">512 Go SSD</span><span class="spec-tag pink">Liquid Retina XDR</span><span class="spec-tag">18h autonomie</span><span class="spec-tag blue">macOS Sonoma</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">340 000 DA</span></div>
+                    <button class="btn-add" data-prix="340000" data-img="MDE64ABA--600x600.webp" onclick="addToCart('MacBook Pro M3 14', 340000, 'MDE64ABA--600x600.webp')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-promo">-20%</span>
+            <div class="product-img-wrap" style="background:#111122;"><img src="dell.jpg" alt="Dell XPS 15 9530"></div>
+            <div class="product-body">
+                <div class="product-brand">Dell</div>
+                <div class="product-name">Dell XPS 15 9530</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.8 (389 avis)</span></div>
+                <div class="product-desc-full">L'ultrabook créatif par excellence. Écran OLED 3.5K 120Hz, 100% DCI-P3. Design CNC aluminium léger à 1.86 kg et d'une solidité à toute épreuve.</div>
+                <div class="product-specs"><span class="spec-tag">Intel Core i7-13700H</span><span class="spec-tag">32 Go DDR5</span><span class="spec-tag blue">1 To SSD NVMe</span><span class="spec-tag pink">OLED 3.5K 120Hz</span><span class="spec-tag">RTX 4060</span><span class="spec-tag">1.86 kg</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix barré</span><span class="price-old">310 000 DA</span><span class="price-main">248 000 DA</span><span class="price-save">Économisez 62 000 DA</span></div>
+                    <button class="btn-add" data-prix="248000" data-img="dell.jpg" onclick="addToCart('Dell XPS 15 9530', 248000, 'dell.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-new">NOUVEAU</span>
+            <div class="product-img-wrap" style="background:#0d0d1a;"><img src="f2X478p8stPypUiWtyE5KX.jpg" alt="Lenovo Legion 5i Gen 9"></div>
+            <div class="product-body">
+                <div class="product-brand">Lenovo Legion</div>
+                <div class="product-name">Legion 5i Gen 9 16"</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.9 (445 avis)</span></div>
+                <div class="product-desc-full">La machine de guerre du gamer moderne. Intel Core i7 de 14ème génération. Écran 16" IPS 165Hz 3ms. Système Coldfront 5.0 pour des températures optimales.</div>
+                <div class="product-specs"><span class="spec-tag blue">RTX 4060</span><span class="spec-tag">Intel Core i7-14700HX</span><span class="spec-tag">16 Go DDR5</span><span class="spec-tag blue">512 Go SSD</span><span class="spec-tag pink">165Hz IPS 3ms</span><span class="spec-tag">Coldfront 5.0</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">220 000 DA</span></div>
+                    <button class="btn-add" data-prix="220000" data-img="f2X478p8stPypUiWtyE5KX.jpg" onclick="addToCart('Lenovo Legion 5i Gen 9', 220000, 'f2X478p8stPypUiWtyE5KX.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img-wrap" style="background:#0d0d1a;"><img src="image_convertie.png" alt="Lenovo ThinkPad E15 Gen 4"></div>
+            <div class="product-body">
+                <div class="product-brand">Lenovo ThinkPad</div>
+                <div class="product-name">ThinkPad E15 Gen 4</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.7 (302 avis)</span></div>
+                <div class="product-desc-full">Le légendaire ThinkPad certifié MIL-SPEC 12 tests. Clavier rétroéclairé emblématique. Idéal pour les professionnels en itinérance.</div>
+                <div class="product-specs"><span class="spec-tag">Intel Core i5-1235U</span><span class="spec-tag">16 Go DDR4</span><span class="spec-tag blue">512 Go SSD</span><span class="spec-tag">15.6" FHD IPS</span><span class="spec-tag pink">MIL-SPEC x12</span><span class="spec-tag">Clavier rétro</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">110 000 DA</span></div>
+                    <button class="btn-add" data-prix="110000" data-img="image_convertie.png" onclick="addToCart('Lenovo ThinkPad E15 Gen 4', 110000, 'image_convertie.png')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-new">NOUVEAU</span>
+            <div class="product-img-wrap" style="background:#0a0510;"><img src="Gxuzzb08GKxPyLDDVhccHVaJmNokRRSii2LMueGM (1).jpg" alt="PC Gamer RAPTOR Ryzen5 5500"></div>
+            <div class="product-body">
+                <div class="product-brand">RAPTOR Gaming</div>
+                <div class="product-name">PC Gamer RAPTOR Ryzen5 5500</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.8 (127 avis)</span></div>
+                <div class="product-desc-full">PC gaming RGB sous boîtier RAPTOR. AMD Ryzen 5 5500 6c/12t 4.2GHz Boost, RTX 5050. Démarre en 8 secondes. Éclairage RGB immersif.</div>
+                <div class="product-specs"><span class="spec-tag pink">AMD Ryzen5 5500</span><span class="spec-tag blue">RTX 5050 8Go</span><span class="spec-tag">16 Go DDR4</span><span class="spec-tag blue">240 Go SSD NVMe</span><span class="spec-tag pink">RGB Boîtier RAPTOR</span><span class="spec-tag">Windows 11</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">171 900 DA</span></div>
+                    <button class="btn-add" data-prix="171900" data-img="Gxuzzb08GKxPyLDDVhccHVaJmNokRRSii2LMueGM (1).jpg" onclick="addToCart('PC Gamer RAPTOR Ryzen5 5500', 171900, 'Gxuzzb08GKxPyLDDVhccHVaJmNokRRSii2LMueGM (1).jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-promo">BON PLAN</span>
+            <div class="product-img-wrap" style="background:#0a0510;"><img src="jS3ZJUnqwIa8wsM2BLKTHFTTaHzWe4NNkbSPa6uc.jpg" alt="PC Gamer VIPER Ryzen5 3400G"></div>
+            <div class="product-body">
+                <div class="product-brand">VIPER Gaming</div>
+                <div class="product-name">PC Gamer VIPER Ryzen5 3400G</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.6 (89 avis)</span></div>
+                <div class="product-desc-full">La porte d'entrée idéale dans le gaming. Ryzen 5 3400G + Radeon Vega 11 intégrée. PC évolutif idéal premier achat ou budget maîtrisé.</div>
+                <div class="product-specs"><span class="spec-tag pink">AMD Ryzen5 3400G</span><span class="spec-tag blue">Radeon Vega 11</span><span class="spec-tag">8 Go DDR4</span><span class="spec-tag blue">256 Go SSD</span><span class="spec-tag pink">Boîtier VIPER</span><span class="spec-tag">Évolutif</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix barré</span><span class="price-old">102 500 DA</span><span class="price-main">82 900 DA</span><span class="price-save">Économisez 19 600 DA</span></div>
+                    <button class="btn-add" data-prix="82900" data-img="jS3ZJUnqwIa8wsM2BLKTHFTTaHzWe4NNkbSPa6uc.jpg" onclick="addToCart('PC Gamer VIPER Ryzen5 3400G', 82900, 'jS3ZJUnqwIa8wsM2BLKTHFTTaHzWe4NNkbSPa6uc.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-top">TOP VENTE</span>
+            <div class="product-img-wrap" style="background:#0a0510;"><img src="vBQz2SBmHhFf4pz0IQwCSVIvJk4WbvuUqfjfIdEX.jpg" alt="PC Gamer RAPTOR Intel i5-12400F"></div>
+            <div class="product-body">
+                <div class="product-brand">RAPTOR Gaming</div>
+                <div class="product-name">PC Gamer RAPTOR Intel i5-12400F</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.9 (213 avis)</span></div>
+                <div class="product-desc-full">Le best-seller RAPTOR. Intel i5-12400F Alder Lake + RTX 5050 8Go. Tous les AAA en Ultra 1080p 60fps garantis. Rapport performances/prix imbattable.</div>
+                <div class="product-specs"><span class="spec-tag pink">Intel Core i5-12400F</span><span class="spec-tag blue">RTX 5050 8 Go</span><span class="spec-tag">16 Go DDR4</span><span class="spec-tag blue">512 Go SSD NVMe</span><span class="spec-tag pink">RGB Boîtier RAPTOR</span><span class="spec-tag">Windows 11</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">165 000 DA</span></div>
+                    <button class="btn-add" data-prix="165000" data-img="vBQz2SBmHhFf4pz0IQwCSVIvJk4WbvuUqfjfIdEX.jpg" onclick="addToCart('PC Gamer RAPTOR Intel i5-12400F', 165000, 'vBQz2SBmHhFf4pz0IQwCSVIvJk4WbvuUqfjfIdEX.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ══════════ TÉLÉPHONES ══════════ -->
+<section class="cat-section" id="phones">
+    <div class="cat-section-header">
+        <div class="cat-section-icon">📱</div>
+        <div class="cat-section-title">Téléphones <span>Smartphones dernière génération</span></div>
+        <div class="cat-line"></div>
+    </div>
+    <div class="products-grid">
+
+        <div class="product-card">
+            <span class="product-badge badge-top">TOP VENTE</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="galaxy-s24-ultra-highlights-color-carousel-global.jpg" alt="Samsung Galaxy S24 Ultra"></div>
+            <div class="product-body">
+                <div class="product-brand">Samsung</div>
+                <div class="product-name">Galaxy S24 Ultra</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.9 (876 avis)</span></div>
+                <div class="product-desc-full">Le titan Android 2024. Capteur 200 MP, zoom 10x, Snapdragon 8 Gen 3 avec IA. S Pen intégré pour la créativité et la productivité.</div>
+                <div class="product-specs"><span class="spec-tag blue">6.8" Dynamic AMOLED</span><span class="spec-tag">200 MP + Zoom 10x</span><span class="spec-tag">Snapdragon 8 Gen 3</span><span class="spec-tag">12 Go RAM</span><span class="spec-tag pink">S Pen intégré</span><span class="spec-tag">5000 mAh</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">98 000 DA</span></div>
+                    <button class="btn-add" data-prix="98000" data-img="galaxy-s24-ultra-highlights-color-carousel-global.jpg" onclick="addToCart('Samsung Galaxy S24 Ultra', 98000, 'galaxy-s24-ultra-highlights-color-carousel-global.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-new">NOUVEAU</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="document_service_14722449_632_5_1064291971.jpg" alt="iPhone 16 Pro Max"></div>
+            <div class="product-body">
+                <div class="product-brand">Apple</div>
+                <div class="product-name">iPhone 16 Pro Max</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">5.0 (1204 avis)</span></div>
+                <div class="product-desc-full">Le summum Apple. Puce A18 Pro, 48 MP, vidéo 4K 120fps. Écran Super Retina XDR 2000 nits lisible en plein soleil.</div>
+                <div class="product-specs"><span class="spec-tag pink">Puce A18 Pro</span><span class="spec-tag blue">6.9" Super Retina XDR</span><span class="spec-tag">48 MP ProRAW</span><span class="spec-tag">4K 120fps</span><span class="spec-tag">Titane naturel</span><span class="spec-tag pink">iOS 18</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">145 000 DA</span></div>
+                    <button class="btn-add" data-prix="145000" data-img="document_service_14722449_632_5_1064291971.jpg" onclick="addToCart('iPhone 16 Pro Max', 145000, 'document_service_14722449_632_5_1064291971.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-promo">-15%</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="pc-14ultra-white-bg.jpg" alt="Xiaomi 14 Ultra"></div>
+            <div class="product-body">
+                <div class="product-brand">Xiaomi</div>
+                <div class="product-name">Xiaomi 14 Ultra</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.8 (543 avis)</span></div>
+                <div class="product-desc-full">Collaboration Leica. Objectif Summilux 1 pouce f/1.63. Charge 90W + 80W sans fil. Chef-d'œuvre photographique.</div>
+                <div class="product-specs"><span class="spec-tag blue">Leica 1" f/1.63</span><span class="spec-tag">Snapdragon 8 Gen 3</span><span class="spec-tag">16 Go LPDDR5X</span><span class="spec-tag pink">90W + 80W sans fil</span><span class="spec-tag">6.73" AMOLED 120Hz</span><span class="spec-tag">5000 mAh</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix barré</span><span class="price-old">115 000 DA</span><span class="price-main">98 000 DA</span><span class="price-save">Économisez 17 000 DA</span></div>
+                    <button class="btn-add" data-prix="98000" data-img="pc-14ultra-white-bg.jpg" onclick="addToCart('Xiaomi 14 Ultra', 98000, 'pc-14ultra-white-bg.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="videoframe_3045.png" alt="Google Pixel 9 Pro"></div>
+            <div class="product-body">
+                <div class="product-brand">Google</div>
+                <div class="product-name">Google Pixel 9 Pro</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.8 (432 avis)</span></div>
+                <div class="product-desc-full">Gemini Nano IA intégré. Caméra 50 MP zoom 5x. Night Sight nouvelle génération pour des clichés de nuit époustouflants.</div>
+                <div class="product-specs"><span class="spec-tag pink">Gemini Nano IA</span><span class="spec-tag blue">Tensor G4</span><span class="spec-tag">50 MP + Zoom 5x</span><span class="spec-tag">12 Go RAM</span><span class="spec-tag">6.3" LTPO OLED</span><span class="spec-tag pink">Android 15</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">88 000 DA</span></div>
+                    <button class="btn-add" data-prix="88000" data-img="videoframe_3045.png" onclick="addToCart('Google Pixel 9 Pro', 88000, 'videoframe_3045.png')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="image_convertie (1).png" alt="OnePlus 12"></div>
+            <div class="product-body">
+                <div class="product-brand">OnePlus</div>
+                <div class="product-name">OnePlus 12</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.7 (298 avis)</span></div>
+                <div class="product-desc-full">Charge SuperVOOC 100W — batterie pleine en 26 min. Snapdragon 8 Gen 3 + 16 Go RAM. Écran 6.82" LTPO 120Hz adaptatif.</div>
+                <div class="product-specs"><span class="spec-tag blue">100W SuperVOOC</span><span class="spec-tag">Snapdragon 8 Gen 3</span><span class="spec-tag">16 Go LPDDR5X</span><span class="spec-tag">50 MP Hasselblad</span><span class="spec-tag pink">6.82" LTPO 120Hz</span><span class="spec-tag">5400 mAh</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">75 000 DA</span></div>
+                    <button class="btn-add" data-prix="75000" data-img="image_convertie (1).png" onclick="addToCart('OnePlus 12', 75000, 'image_convertie (1).png')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-promo">BON PLAN</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="image_convertie_2.png" alt="Samsung Galaxy A55 5G"></div>
+            <div class="product-body">
+                <div class="product-brand">Samsung</div>
+                <div class="product-name">Galaxy A55 5G</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.5 (687 avis)</span></div>
+                <div class="product-desc-full">Meilleur milieu de gamme Samsung. 50 MP OIS, design Armor Aluminum IP67. 5G intégrée pour une connectivité ultra-rapide.</div>
+                <div class="product-specs"><span class="spec-tag">50 MP OIS</span><span class="spec-tag blue">6.6" Super AMOLED</span><span class="spec-tag">8 Go RAM</span><span class="spec-tag pink">IP67 résistant eau</span><span class="spec-tag">5G intégrée</span><span class="spec-tag">5000 mAh</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">42 000 DA</span></div>
+                    <button class="btn-add" data-prix="42000" data-img="image_convertie_2.png" onclick="addToCart('Samsung Galaxy A55 5G', 42000, 'image_convertie_2.png')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-promo">BON PLAN</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="document_service_6371388_632_5_1221996790.jpg" alt="iPhone 13"></div>
+            <div class="product-body">
+                <div class="product-brand">Apple</div>
+                <div class="product-name">iPhone 13</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.8 (2341 avis)</span></div>
+                <div class="product-desc-full">Un classique indémodable. Puce A15 Bionic, double caméra 12 MP avec mode cinématique. Écran Super Retina XDR 6.1" 800 nits.</div>
+                <div class="product-specs"><span class="spec-tag pink">Puce A15 Bionic</span><span class="spec-tag blue">6.1" Super Retina XDR</span><span class="spec-tag">Double caméra 12 MP</span><span class="spec-tag">Mode Cinématique</span><span class="spec-tag">128 Go stockage</span><span class="spec-tag pink">iOS 17</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix barré</span><span class="price-old">85 000 DA</span><span class="price-main">68 000 DA</span><span class="price-save">Économisez 17 000 DA</span></div>
+                    <button class="btn-add" data-prix="68000" data-img="document_service_6371388_632_5_1221996790.jpg" onclick="addToCart('iPhone 13', 68000, 'document_service_6371388_632_5_1221996790.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-new">NOUVEAU</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="document_service_31982714_632_5_247162058.jpg" alt="iPhone 17 Pro"></div>
+            <div class="product-body">
+                <div class="product-brand">Apple</div>
+                <div class="product-name">iPhone 17 Pro</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">5.0 (876 avis)</span></div>
+                <div class="product-desc-full">Puce A19 Pro, 48 MP f/1.78, zoom tétraédrique 5x. Apple Intelligence 40% plus rapide. Titane Grade 5.</div>
+                <div class="product-specs"><span class="spec-tag pink">Puce A19 Pro</span><span class="spec-tag blue">6.3" ProMotion 2000nits</span><span class="spec-tag">48 MP f/1.78</span><span class="spec-tag">Zoom tétra 5x</span><span class="spec-tag">Apple Intelligence</span><span class="spec-tag pink">Titane Grade 5</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">165 000 DA</span></div>
+                    <button class="btn-add" data-prix="165000" data-img="document_service_31982714_632_5_247162058.jpg" onclick="addToCart('iPhone 17 Pro', 165000, 'document_service_31982714_632_5_247162058.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-top">TOP VENTE</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="highlights_design_endframe__flnga0hibmeu_large_2x.jpg" alt="iPhone 17 Pro Max"></div>
+            <div class="product-body">
+                <div class="product-brand">Apple</div>
+                <div class="product-name">iPhone 17 Pro Max</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">5.0 (1543 avis)</span></div>
+                <div class="product-desc-full">Le summum mobile. Écran ProMotion OLED 6.9" 120Hz. Batterie 4685 mAh — 33h autonomie. Caméra périscopique 5x. 8K ProRes.</div>
+                <div class="product-specs"><span class="spec-tag pink">Puce A19 Pro</span><span class="spec-tag blue">6.9" ProMotion 120Hz</span><span class="spec-tag">Téléphoto périscopique 5x</span><span class="spec-tag">4685 mAh — 33h</span><span class="spec-tag">8K vidéo ProRes</span><span class="spec-tag pink">256 Go / 1 To</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">185 000 DA</span></div>
+                    <button class="btn-add" data-prix="185000" data-img="highlights_design_endframe__flnga0hibmeu_large_2x.jpg" onclick="addToCart('iPhone 17 Pro Max', 185000, 'highlights_design_endframe__flnga0hibmeu_large_2x.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-promo">MEILLEUR PRIX</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="initial__d5ifbg92bgcy_large_2x.jpg" alt="iPhone 16e"></div>
+            <div class="product-body">
+                <div class="product-brand">Apple</div>
+                <div class="product-name">iPhone 16e</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.6 (987 avis)</span></div>
+                <div class="product-desc-full">L'iPhone le plus accessible 2025. Puce A16 Bionic, Apple Intelligence. Design compact 6.1", caméra 48 MP mode Portrait automatique.</div>
+                <div class="product-specs"><span class="spec-tag pink">Puce A16 Bionic</span><span class="spec-tag blue">6.1" Retina XDR</span><span class="spec-tag">48 MP mode Portrait</span><span class="spec-tag">Apple Intelligence</span><span class="spec-tag">128 Go / 256 Go</span><span class="spec-tag pink">iOS 18</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">72 000 DA</span></div>
+                    <button class="btn-add" data-prix="72000" data-img="initial__d5ifbg92bgcy_large_2x.jpg" onclick="addToCart('iPhone 16e', 72000, 'initial__d5ifbg92bgcy_large_2x.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-new">NOUVEAU</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="galaxy-s25-edge-features-colors-titanium-silver.jpg" alt="Samsung Galaxy S25 Edge"></div>
+            <div class="product-body">
+                <div class="product-brand">Samsung</div>
+                <div class="product-name">Galaxy S25 Edge</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.9 (654 avis)</span></div>
+                <div class="product-desc-full">Seulement 5.8 mm d'épaisseur. Dynamic AMOLED 6.7" incurvé. Snapdragon 8 Elite + Galaxy AI. 200 MP zoom 5x.</div>
+                <div class="product-specs"><span class="spec-tag blue">6.7" Dynamic AMOLED Edge</span><span class="spec-tag">Snapdragon 8 Elite</span><span class="spec-tag">12 Go LPDDR5X</span><span class="spec-tag pink">5.8 mm ultra-fin</span><span class="spec-tag">200 MP + Zoom 5x</span><span class="spec-tag blue">Galaxy AI</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">118 000 DA</span></div>
+                    <button class="btn-add" data-prix="118000" data-img="galaxy-s25-edge-features-colors-titanium-silver.jpg" onclick="addToCart('Samsung Galaxy S25 Edge', 118000, 'galaxy-s25-edge-features-colors-titanium-silver.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ══════════ ÉLECTROMÉNAGER ══════════ -->
+<section class="cat-section" id="electro">
+    <div class="cat-section-header">
+        <div class="cat-section-icon">🏠</div>
+        <div class="cat-section-title">Électroménager <span>Maison connectée & appareils modernes</span></div>
+        <div class="cat-line"></div>
+    </div>
+    <div class="products-grid">
+
+        <div class="product-card">
+            <span class="product-badge badge-top">TOP VENTE</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="cent_hq.png" alt="Centrale Vapeur Robuste Pro"></div>
+            <div class="product-body">
+                <div class="product-brand">Smart Steam</div>
+                <div class="product-name">Centrale Vapeur Robuste Pro</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.8 (312 avis)</span></div>
+                <div class="product-desc-full">6.5 bars de pression continue. Réservoir 1.8L pour 2h30 de repassage. Technologie anti-calcaire. Semelle inox 2600W.</div>
+                <div class="product-specs"><span class="spec-tag blue">6.5 bars pression</span><span class="spec-tag">Réservoir 1.8 L</span><span class="spec-tag pink">2h30 autonomie</span><span class="spec-tag">Anti-calcaire</span><span class="spec-tag blue">Semelle Inox</span><span class="spec-tag">2600 W</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">18 500 DA</span></div>
+                    <button class="btn-add" data-prix="18500" data-img="cent_hq.png" onclick="addToCart('Centrale Vapeur Robuste Pro', 18500, 'cent_hq.png')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-new">NOUVEAU</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="dfroisseur--main-1700w.webp" alt="Défroisseur Vapeur PROSTYLE"></div>
+            <div class="product-body">
+                <div class="product-brand">Robuste</div>
+                <div class="product-name">Défroisseur Vapeur PROSTYLE</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.9 (198 avis)</span></div>
+                <div class="product-desc-full">35 g/min de vapeur, chauffe en 40s. Ultra-léger 800g. Parfait pour les déplacements professionnels. Compatible tous tissus.</div>
+                <div class="product-specs"><span class="spec-tag blue">35 g/min vapeur</span><span class="spec-tag">Chauffe 40s</span><span class="spec-tag pink">800 g ultra-léger</span><span class="spec-tag">Tous tissus</span><span class="spec-tag">1500 W</span><span class="spec-tag blue">Voyage friendly</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">12 900 DA</span></div>
+                    <button class="btn-add" data-prix="12900" data-img="dfroisseur--main-1700w.webp" onclick="addToCart('Défroisseur Vapeur PROSTYLE', 12900, 'dfroisseur--main-1700w.webp')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-pro">PREMIUM</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="vapeur_hq.png" alt="LG Lavante Séchante 15/8Kg AIDD"></div>
+            <div class="product-body">
+                <div class="product-brand">LG</div>
+                <div class="product-name">Lavante/Séchante 15/8Kg AIDD</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.9 (421 avis)</span></div>
+                <div class="product-desc-full">2-en-1 ultime. 15Kg lavage / 8Kg séchage. AI Direct Drive analyse les tissus. Moteur garanti 20 ans, silencieux 40 dB.</div>
+                <div class="product-specs"><span class="spec-tag blue">15 Kg / 8 Kg séchage</span><span class="spec-tag pink">AIDD Intelligence</span><span class="spec-tag">6 Motion Direct</span><span class="spec-tag">Moteur 20 ans</span><span class="spec-tag blue">40 dB silencieux</span><span class="spec-tag">Classe A+++</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">145 000 DA</span></div>
+                    <button class="btn-add" data-prix="145000" data-img="vapeur_hq.png" onclick="addToCart('LG Lavante Séchante 15/8Kg AIDD', 145000, 'vapeur_hq.png')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-new">NOUVEAU</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="photo_hq.png" alt="LG Lave-linge 10.5Kg SmartThinQ"></div>
+            <div class="product-body">
+                <div class="product-brand">LG</div>
+                <div class="product-name">Lave-linge 10.5Kg SmartThinQ</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.8 (356 avis)</span></div>
+                <div class="product-desc-full">Pilotez à distance via SmartThinQ. 6 Motion Direct Drive. 10.5 Kg pour familles 4-6 personnes. WiFi + alertes temps réel.</div>
+                <div class="product-specs"><span class="spec-tag blue">10.5 Kg grande capacité</span><span class="spec-tag">6 Motion Direct Drive</span><span class="spec-tag pink">WiFi SmartThinQ</span><span class="spec-tag">1400 tr/min</span><span class="spec-tag blue">Classe A+++</span><span class="spec-tag">Moteur 20 ans</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">89 000 DA</span></div>
+                    <button class="btn-add" data-prix="89000" data-img="photo_hq.png" onclick="addToCart('LG Lave-linge 10.5Kg SmartThinQ', 89000, 'photo_hq.png')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-promo">BON PLAN</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="document_service_15205244_380_5_2094556683.jpg" alt="Condor LUNA WAF-XB441L1W"></div>
+            <div class="product-body">
+                <div class="product-brand">Condor</div>
+                <div class="product-name">LUNA WAF-XB441L1W</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.5 (287 avis)</span></div>
+                <div class="product-desc-full">11 programmes de lavage. Moteur induction silencieux. Hublot extra-large. Fabrication locale. Idéal couples et petites familles.</div>
+                <div class="product-specs"><span class="spec-tag blue">11 programmes lavage</span><span class="spec-tag">Moteur induction</span><span class="spec-tag pink">Hublot extra-large</span><span class="spec-tag">1200 tr/min</span><span class="spec-tag">Classe A++</span><span class="spec-tag blue">Fabrication locale</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix barré</span><span class="price-old">52 000 DA</span><span class="price-main">44 900 DA</span><span class="price-save">Économisez 7 100 DA</span></div>
+                    <button class="btn-add" data-prix="44900" data-img="document_service_15205244_380_5_2094556683.jpg" onclick="addToCart('Condor LUNA WAF-XB441L1W', 44900, 'document_service_15205244_380_5_2094556683.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-top">TOP VENTE</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="Digital-EZ801D10-Moulinex-70-FR.webp" alt="Moulinex Expresso EZ801D10"></div>
+            <div class="product-body">
+                <div class="product-brand">Moulinex</div>
+                <div class="product-name">Machine Expresso EZ801D10</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.7 (534 avis)</span></div>
+                <div class="product-desc-full">Broyeur acier inox intégré, 5 niveaux de mouture. 15 bars. Buse vapeur orientable. Cappuccinos et lattes crémeux.</div>
+                <div class="product-specs"><span class="spec-tag blue">Broyeur intégré acier</span><span class="spec-tag">15 bars pression</span><span class="spec-tag pink">5 niveaux mouture</span><span class="spec-tag">Buse vapeur orientable</span><span class="spec-tag">Réservoir 1.2 L</span><span class="spec-tag blue">1450 W</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">38 500 DA</span></div>
+                    <button class="btn-add" data-prix="38500" data-img="Digital-EZ801D10-Moulinex-70-FR.webp" onclick="addToCart('Moulinex Expresso EZ801D10', 38500, 'Digital-EZ801D10-Moulinex-70-FR.webp')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-new">NOUVEAU</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="document_service_21399991_1440_5_1717534520.png" alt="Moulinex Expresso EZ905B20"></div>
+            <div class="product-body">
+                <div class="product-brand">Moulinex</div>
+                <div class="product-name">Machine Expresso EZ905B20</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.8 (412 avis)</span></div>
+                <div class="product-desc-full">Haut de gamme Moulinex. Mouture conique 6 niveaux, thermoblock 25s, 19 bars. Écran tactile premium, acier brossé.</div>
+                <div class="product-specs"><span class="spec-tag blue">Mouture conique 6 niveaux</span><span class="spec-tag">Thermoblock 25s</span><span class="spec-tag pink">19 bars pression</span><span class="spec-tag">Écran tactile premium</span><span class="spec-tag blue">Acier brossé</span><span class="spec-tag">Réservoir 1.5 L</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">54 900 DA</span></div>
+                    <button class="btn-add" data-prix="54900" data-img="document_service_21399991_1440_5_1717534520.png" onclick="addToCart('Moulinex Expresso EZ905B20', 54900, 'document_service_21399991_1440_5_1717534520.png')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-promo">-20%</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="document_service_196640_1440_5_1859782974.jpg" alt="Seb Air Fryer AH960800"></div>
+            <div class="product-body">
+                <div class="product-brand">Seb</div>
+                <div class="product-name">Friteuse Sans Huile AH960800</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.9 (876 avis)</span></div>
+                <div class="product-desc-full">-99% matières grasses. Capacité XXL 4.2L. 8 programmes auto. Rapid'Air technology. Accessoires lave-vaisselle.</div>
+                <div class="product-specs"><span class="spec-tag blue">Capacité 4.2 L XXL</span><span class="spec-tag pink">-99% matières grasses</span><span class="spec-tag">8 programmes auto</span><span class="spec-tag">Rapid'Air</span><span class="spec-tag blue">Lave-vaisselle safe</span><span class="spec-tag">1550 W</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix barré</span><span class="price-old">42 000 DA</span><span class="price-main">33 600 DA</span><span class="price-save">Économisez 8 400 DA</span></div>
+                    <button class="btn-add" data-prix="33600" data-img="document_service_196640_1440_5_1859782974.jpg" onclick="addToCart('Seb Air Fryer AH960800', 33600, 'document_service_196640_1440_5_1859782974.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-pro">PREMIUM</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="tinywow_Lattisima-One_60044436.webp" alt="DeLonghi Lattissima One Evo EN510"></div>
+            <div class="product-body">
+                <div class="product-brand">DeLonghi × Nespresso</div>
+                <div class="product-name">Lattissima One Evo EN510.W</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.9 (1023 avis)</span></div>
+                <div class="product-desc-full">Mousseur One-Touch automatique. Chauffe 25s. Nettoyage automatique. Design blanc nacré. Compatible Nespresso.</div>
+                <div class="product-specs"><span class="spec-tag pink">Mousseur One-Touch auto</span><span class="spec-tag blue">Chauffe 25 secondes</span><span class="spec-tag">19 bars pression</span><span class="spec-tag">Nettoyage auto</span><span class="spec-tag pink">Design blanc nacré</span><span class="spec-tag blue">Compatible Nespresso</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">62 000 DA</span></div>
+                    <button class="btn-add" data-prix="62000" data-img="tinywow_Lattisima-One_60044436.webp" onclick="addToCart('DeLonghi Lattissima One Evo EN510', 62000, 'tinywow_Lattisima-One_60044436.webp')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-new">NOUVEAU</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="c80d7683-c8f4-4d15-bc2e-744fffd3492b.png" alt="DeLonghi Nespresso Inissia EN85BAE"></div>
+            <div class="product-body">
+                <div class="product-brand">DeLonghi × Nespresso</div>
+                <div class="product-name">Nespresso Inissia EN85BAE</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.6 (789 avis)</span></div>
+                <div class="product-desc-full">Ultra-compact, 19 bars. Éjection automatique des capsules. Mode Eco veille. Chauffe 25s. La porte d'entrée Nespresso.</div>
+                <div class="product-specs"><span class="spec-tag blue">19 bars pression</span><span class="spec-tag">Ultra-compact</span><span class="spec-tag pink">Éjection auto capsules</span><span class="spec-tag">Mode Eco veille</span><span class="spec-tag">Chauffe 25s</span><span class="spec-tag blue">1260 W</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">28 500 DA</span></div>
+                    <button class="btn-add" data-prix="28500" data-img="c80d7683-c8f4-4d15-bc2e-744fffd3492b.png" onclick="addToCart('DeLonghi Nespresso Inissia EN85BAE', 28500, 'c80d7683-c8f4-4d15-bc2e-744fffd3492b.png')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-top">TOP VENTE</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="b75e5011-3a18-4897-a7a1-377e320451b0.png" alt="DeLonghi Autentica ETAM 29.660.SB"></div>
+            <div class="product-body">
+                <div class="product-brand">DeLonghi</div>
+                <div class="product-name">Autentica ETAM 29.660.SB</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.9 (654 avis)</span></div>
+                <div class="product-desc-full">Broyeur céramique 13 niveaux. LatteCrema intégré. Profil ultra-fin 15 cm. Chauffe 35s. Le barista professionnel chez vous.</div>
+                <div class="product-specs"><span class="spec-tag blue">Broyeur céramique 13 niveaux</span><span class="spec-tag pink">Système LatteCrema</span><span class="spec-tag">15 cm ultra-fin</span><span class="spec-tag">Chauffe 35s</span><span class="spec-tag blue">Réservoir 1.3 L</span><span class="spec-tag">1450 W</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">78 000 DA</span></div>
+                    <button class="btn-add" data-prix="78000" data-img="b75e5011-3a18-4897-a7a1-377e320451b0.png" onclick="addToCart('DeLonghi Autentica ETAM 29.660.SB', 78000, 'b75e5011-3a18-4897-a7a1-377e320451b0.png')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-pro">PREMIUM</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="document_service_20576372_2406_5_328599452.jpg" alt="Philips LOR Barista LM9012"></div>
+            <div class="product-body">
+                <div class="product-brand">Philips × L'Or</div>
+                <div class="product-name">L'Or Barista LM9012</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.9 (743 avis)</span></div>
+                <div class="product-desc-full">Seule machine double capsule simultanée. Thermoblock 30s. 19 bars. Compatible L'Or + Nespresso. Design noir mat exclusif.</div>
+                <div class="product-specs"><span class="spec-tag pink">Double capsule simultanée</span><span class="spec-tag blue">Thermoblock 30s</span><span class="spec-tag">19 bars pression</span><span class="spec-tag">Compatible L'Or + Nespresso</span><span class="spec-tag blue">Design noir mat</span><span class="spec-tag">1450 W</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">58 000 DA</span></div>
+                    <button class="btn-add" data-prix="58000" data-img="document_service_20576372_2406_5_328599452.jpg" onclick="addToCart('Philips LOR Barista LM9012', 58000, 'document_service_20576372_2406_5_328599452.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-promo">BON PLAN</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="original_white_200_1.webp" alt="Philips LOR Barista LM8012"></div>
+            <div class="product-body">
+                <div class="product-brand">Philips × L'Or</div>
+                <div class="product-name">L'Or Barista LM8012</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.7 (512 avis)</span></div>
+                <div class="product-desc-full">Double capsule format compact. 19 bars. Mousseur lait intégré. Réservoir amovible 0.9L. Le savoir-faire L'Or à prix accessible.</div>
+                <div class="product-specs"><span class="spec-tag blue">Double capsule L'Or</span><span class="spec-tag">19 bars pression</span><span class="spec-tag pink">Mousseur lait intégré</span><span class="spec-tag">Réservoir 0.9 L</span><span class="spec-tag blue">Format compact</span><span class="spec-tag">1300 W</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix barré</span><span class="price-old">46 000 DA</span><span class="price-main">38 500 DA</span><span class="price-save">Économisez 7 500 DA</span></div>
+                    <button class="btn-add" data-prix="38500" data-img="original_white_200_1.webp" onclick="addToCart('Philips LOR Barista LM8012', 38500, 'original_white_200_1.webp')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-top">DESIGN ICON</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="HMF01RDEU.jpg" alt="SMEG Batteur HMF01RDEU"></div>
+            <div class="product-body">
+                <div class="product-brand">SMEG</div>
+                <div class="product-name">Batteur sur Socle HMF01RDEU</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.8 (389 avis)</span></div>
+                <div class="product-desc-full">Design rétro rouge brillant années 50. Moteur planétaire 800W, 10 vitesses. Bol inox 4.8L. 3 accessoires pro inclus.</div>
+                <div class="product-specs"><span class="spec-tag pink">Design rétro rouge brillant</span><span class="spec-tag blue">Moteur planétaire 800W</span><span class="spec-tag">10 vitesses</span><span class="spec-tag">Bol 4.8 L inox</span><span class="spec-tag blue">3 accessoires inclus</span><span class="spec-tag">Garantie 2 ans</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">95 000 DA</span></div>
+                    <button class="btn-add" data-prix="95000" data-img="HMF01RDEU.jpg" onclick="addToCart('SMEG Batteur HMF01RDEU', 95000, 'HMF01RDEU.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-new">NOUVEAU</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="807402608.jpg" alt="SMEG Robot SMF03PGEU"></div>
+            <div class="product-body">
+                <div class="product-brand">SMEG</div>
+                <div class="product-name">Robot Pâtissier SMF03PGEU</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.9 (267 avis)</span></div>
+                <div class="product-desc-full">Planetary+ 1000W, bol XL 4.8L. Pétrit 2kg de pâte. Coloris vert pastel exclusif. 4 accessoires pro dont pasta.</div>
+                <div class="product-specs"><span class="spec-tag blue">Planetary+ 1000W</span><span class="spec-tag">Bol XL 4.8 L</span><span class="spec-tag pink">Vert pastel exclusif</span><span class="spec-tag">Pétrit 2 kg pâte</span><span class="spec-tag blue">4 accessoires pro</span><span class="spec-tag">10 vitesses + pulse</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">125 000 DA</span></div>
+                    <button class="btn-add" data-prix="125000" data-img="807402608.jpg" onclick="addToCart('SMEG Robot SMF03PGEU', 125000, '807402608.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-top">DESIGN ICON</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="document_service_14656288_1395_5_1215341882.jpg" alt="SMEG Blender BLF01SVEU"></div>
+            <div class="product-body">
+                <div class="product-brand">SMEG</div>
+                <div class="product-name">Blender BLF01SVEU</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.8 (445 avis)</span></div>
+                <div class="product-desc-full">Design rétro silver 800W. Verre trempé 1.5L. 4 lames inox. 3 vitesses + pulse + timer. Des smoothies aux soupes veloutées.</div>
+                <div class="product-specs"><span class="spec-tag pink">Design rétro SMEG silver</span><span class="spec-tag blue">800W puissance</span><span class="spec-tag">Verre trempé 1.5 L</span><span class="spec-tag">4 lames inox</span><span class="spec-tag blue">3 vitesses + pulse</span><span class="spec-tag">Timer intégré</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">72 000 DA</span></div>
+                    <button class="btn-add" data-prix="72000" data-img="document_service_14656288_1395_5_1215341882.jpg" onclick="addToCart('SMEG Blender BLF01SVEU', 72000, 'document_service_14656288_1395_5_1215341882.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-new">NOUVEAU</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="Digital-MLX_DP7108_MOULINETTE-4IN1_ECO-RESPECT_H1.webp" alt="Moulinex Cookeo Touch DP710810"></div>
+            <div class="product-body">
+                <div class="product-brand">Moulinex</div>
+                <div class="product-name">Cookeo Touch WiFi DP710810</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.9 (1234 avis)</span></div>
+                <div class="product-desc-full">Écran tactile 5" couleur, WiFi, 250 recettes guidées. Cuve 6L. 6 modes de cuisson. Gain de temps 70%.</div>
+                <div class="product-specs"><span class="spec-tag blue">Écran tactile 5" couleur</span><span class="spec-tag pink">WiFi + 250 recettes</span><span class="spec-tag">Cuve 6 L famille</span><span class="spec-tag">6 modes cuisson</span><span class="spec-tag blue">-70% temps cuisson</span><span class="spec-tag">1600 W</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">48 500 DA</span></div>
+                    <button class="btn-add" data-prix="48500" data-img="Digital-MLX_DP7108_MOULINETTE-4IN1_ECO-RESPECT_H1.webp" onclick="addToCart('Moulinex Cookeo Touch DP710810', 48500, 'Digital-MLX_DP7108_MOULINETTE-4IN1_ECO-RESPECT_H1.webp')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-promo">BON PLAN</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="3045386382347 (1).jpg" alt="Moulinex Machine à Pain OW611810"></div>
+            <div class="product-body">
+                <div class="product-brand">Moulinex</div>
+                <div class="product-name">Machine à Pain OW611810</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.6 (678 avis)</span></div>
+                <div class="product-desc-full">20 programmes auto. Pain jusqu'à 1.5 kg. Minuterie 15h. Cuve anti-adhérente. 3 niveaux de dorure.</div>
+                <div class="product-specs"><span class="spec-tag blue">20 programmes auto</span><span class="spec-tag">Pain jusqu'à 1.5 kg</span><span class="spec-tag pink">Minuterie 15h</span><span class="spec-tag">Cuve anti-adhérente</span><span class="spec-tag blue">3 niveaux dorure</span><span class="spec-tag">600 W</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix barré</span><span class="price-old">22 000 DA</span><span class="price-main">17 900 DA</span><span class="price-save">Économisez 4 100 DA</span></div>
+                    <button class="btn-add" data-prix="17900" data-img="3045386382347 (1).jpg" onclick="addToCart('Moulinex Machine à Pain OW611810', 17900, '3045386382347 (1).jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-new">NOUVEAU</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="document_service_18137964_1395_5_1414639176.jpg" alt="Raylan Robot RP-1200"></div>
+            <div class="product-body">
+                <div class="product-brand">Raylan</div>
+                <div class="product-name">Robot Multifonction RP-1200/6XR</div>
+                <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">4.5 (234 avis)</span></div>
+                <div class="product-desc-full">6 fonctions : hachoir, mixeur, blender, robot, râpe, trancheuse. Moteur 1200W. Lames acier trempé. Idéal cuisine algérienne.</div>
+                <div class="product-specs"><span class="spec-tag blue">6 fonctions en 1</span><span class="spec-tag">Moteur 1200W robuste</span><span class="spec-tag pink">Lames acier trempé</span><span class="spec-tag">Bols inox multitailles</span><span class="spec-tag blue">Hachoir + Blender</span><span class="spec-tag">Cuisine locale</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">14 500 DA</span></div>
+                    <button class="btn-add" data-prix="14500" data-img="document_service_18137964_1395_5_1414639176.jpg" onclick="addToCart('Raylan Robot RP-1200 Multifonction', 14500, 'document_service_18137964_1395_5_1414639176.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-top">TOP VENTE</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="3045386373338 (1).jpg" alt="Moulinex Vitapress PC603D10"></div>
+            <div class="product-body">
+                <div class="product-brand">Moulinex</div>
+                <div class="product-name">Vitapress Presse-Agrumes PC603D10</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.8 (567 avis)</span></div>
+                <div class="product-desc-full">Auto-reversing 360°. Pichet 1L. Filtre pulpe réglable. Compatible tous agrumes. 70W silencieux.</div>
+                <div class="product-specs"><span class="spec-tag blue">Auto-reversing 360°</span><span class="spec-tag">Pichet 1 L</span><span class="spec-tag pink">Filtre pulpe réglable</span><span class="spec-tag">Tous agrumes</span><span class="spec-tag blue">Facile à nettoyer</span><span class="spec-tag">70 W silencieux</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">8 900 DA</span></div>
+                    <button class="btn-add" data-prix="8900" data-img="3045386373338 (1).jpg" onclick="addToCart('Moulinex Vitapress PC603D10', 8900, '3045386373338 (1).jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-promo">-15%</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="Digital-MLX_ZU420E10-_7211003245-_H1-tif.webp" alt="Moulinex Blender Chauffant ZU420E10"></div>
+            <div class="product-body">
+                <div class="product-brand">Moulinex</div>
+                <div class="product-name">Blender Chauffant ZU420E10</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.7 (423 avis)</span></div>
+                <div class="product-desc-full">Cuisson + mixage intégrés. 4 programmes auto. Bol verre 1.3L. Soupe chaude en 15 min. Lave-vaisselle compatible.</div>
+                <div class="product-specs"><span class="spec-tag blue">Cuisson + Mixage intégrés</span><span class="spec-tag pink">4 programmes auto</span><span class="spec-tag">Bol verre 1.3 L</span><span class="spec-tag">Soupe en 15 min</span><span class="spec-tag blue">Lave-vaisselle safe</span><span class="spec-tag">1000 W</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix barré</span><span class="price-old">19 500 DA</span><span class="price-main">16 600 DA</span><span class="price-save">Économisez 2 900 DA</span></div>
+                    <button class="btn-add" data-prix="16600" data-img="Digital-MLX_ZU420E10-_7211003245-_H1-tif.webp" onclick="addToCart('Moulinex Blender Chauffant ZU420E10', 16600, 'Digital-MLX_ZU420E10-_7211003245-_H1-tif.webp')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-top">TOP VENTE</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="Digital-MLX_JU420D_8010000557_H1.webp" alt="Moulinex Frutelia Plus JU370810"></div>
+            <div class="product-body">
+                <div class="product-brand">Moulinex</div>
+                <div class="product-name">Frutelia Plus JU370810</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.8 (789 avis)</span></div>
+                <div class="product-desc-full">Tube 75mm — pommes entières sans découpe. Filtre inox mailles fines. Bec anti-gouttes. Pichet 1L. Maximum de vitamines.</div>
+                <div class="product-specs"><span class="spec-tag blue">Tube 75 mm sans découpe</span><span class="spec-tag">Filtre inox mailles fines</span><span class="spec-tag pink">Bec anti-gouttes</span><span class="spec-tag">Pichet 1 L</span><span class="spec-tag blue">Max vitamines</span><span class="spec-tag">700 W</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">11 900 DA</span></div>
+                    <button class="btn-add" data-prix="11900" data-img="Digital-MLX_JU420D_8010000557_H1.webp" onclick="addToCart('Moulinex Frutelia Plus JU370810', 11900, 'Digital-MLX_JU420D_8010000557_H1.webp')">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="product-badge badge-new">NOUVEAU</span>
+            <div class="product-img-wrap" style="background:#0a0a1a;"><img src="49274179-20433605.jpg" alt="Bosch VitaPress MCP3500N"></div>
+            <div class="product-body">
+                <div class="product-brand">Bosch</div>
+                <div class="product-name">VitaPress Cold Press MCP3500N</div>
+                <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">4.9 (534 avis)</span></div>
+                <div class="product-desc-full">Cold Press 60 tr/min. +30% jus extrait. 100% vitamines préservées. 60 dB silencieux. 150W économique.</div>
+                <div class="product-specs"><span class="spec-tag blue">Cold Press 60 tr/min</span><span class="spec-tag pink">+30% jus extrait</span><span class="spec-tag">100% vitamines</span><span class="spec-tag">60 dB silencieux</span><span class="spec-tag blue">Fruits + Légumes + Herbes</span><span class="spec-tag">150 W économique</span></div>
+                <div class="card-divider"></div>
+                <div class="price-block">
+                    <div class="price-left"><span class="price-label">Prix TechShop</span><span class="price-main">32 500 DA</span></div>
+                    <button class="btn-add" data-prix="32500" data-img="49274179-20433605.jpg" onclick="addToCart('Bosch VitaPress MCP3500N', 32500, '49274179-20433605.jpg')">+</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div class="promo-banner">
+    <h2>Jusqu'à <span>-30%</span> sur tout le site</h2>
+    <p>Offres limitées 2026 — Livraison gratuite dès 50 000 DA</p>
+</div>
+
+<div class="toast" id="toast">🛒 Produit ajouté !</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+        <button class="modal-close" id="modalClose">✕</button>
+        <div class="modal-inner">
+            <div class="modal-img-side" id="modalImgSide"></div>
+            <div class="modal-info-side">
+                <div class="modal-badge-row" id="modalBadgeRow"></div>
+                <div class="modal-brand" id="modalBrand"></div>
+                <div class="modal-name" id="modalName"></div>
+                <div class="modal-rating" id="modalRating"></div>
+                <div class="modal-desc" id="modalDesc"></div>
+                <div class="modal-specs" id="modalSpecs"></div>
+                <div class="modal-divider"></div>
+                <div class="modal-price-row" id="modalPriceRow"></div>
+                <div class="modal-qty-row">
+                    <span class="qty-label">Quantité :</span>
+                    <div class="qty-control">
+                        <button class="qty-btn" id="qtyMinus">−</button>
+                        <input class="qty-val" id="qtyVal" type="number" value="1" min="1" max="99" readonly>
+                        <button class="qty-btn" id="qtyPlus">+</button>
+                    </div>
+                </div>
+                <button class="modal-btn-cart" id="modalBtnCart">🛒 Ajouter au panier</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer><p>© 2026 TechShop — Tous droits réservés</p></footer>
+
+<script>
+/* ══════════════════════════════════════════
+   CART — sauvegarde localStorage
+══════════════════════════════════════════ */
+let cart = JSON.parse(localStorage.getItem('techshop-cart') || '[]');
+
+function updateCount() {
+    const el = document.getElementById('cart-count');
+    if (el) el.textContent = cart.length;
+}
+
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+function addToCart(nom, prix, img, qty = 1) {
+    for (let i = 0; i < qty; i++) {
+        cart.push({ nom, prix, img });
+    }
+    localStorage.setItem('techshop-cart', JSON.stringify(cart));
+    updateCount();
+    showToast('🛒 ' + qty + 'x ' + nom + ' ajouté' + (qty > 1 ? 's' : '') + ' au panier !');
+}
+
+updateCount();
+
+/* ══════════════════════════════════════════
+   FILTRES
+══════════════════════════════════════════ */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const target = this.dataset.target;
+        document.querySelectorAll('.cat-section').forEach(s => {
+            if (s.id === target) {
+                s.style.display = '';
+                s.style.opacity = '0';
+                s.style.transform = 'translateY(20px)';
+                requestAnimationFrame(() => {
+                    s.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    s.style.opacity = '1';
+                    s.style.transform = 'translateY(0)';
+                });
+            } else {
+                s.style.display = 'none';
+            }
+        });
+        document.querySelectorAll('.section-divider').forEach(d => d.style.display = 'none');
+    });
+});
+
+/* ══════════════════════════════════════════
+   FALLBACK IMAGES
+══════════════════════════════════════════ */
+document.querySelectorAll('.product-img-wrap img').forEach(img => {
+    img.addEventListener('error', function () {
+        const wrap = this.parentElement;
+        const alt = this.alt.toLowerCase();
+        let emoji = '💻';
+        if (alt.includes('iphone') || alt.includes('mac'))             emoji = '🍎';
+        if (alt.includes('samsung') || alt.includes('galaxy'))         emoji = '📱';
+        if (alt.includes('xiaomi') || alt.includes('oneplus'))         emoji = '📱';
+        if (alt.includes('google') || alt.includes('pixel'))           emoji = '📱';
+        if (alt.includes('dell'))                                       emoji = '🖥️';
+        if (alt.includes('lenovo'))                                     emoji = '💻';
+        if (alt.includes('laver') || alt.includes('vapeur'))           emoji = '🫧';
+        if (alt.includes('café') || alt.includes('expresso') || alt.includes('nespresso')) emoji = '☕';
+        wrap.innerHTML = '<div class="emoji-fallback">' + emoji + '</div>';
+        wrap.style.background = '#0a0a1a';
+    });
+});
+
+/* ══════════════════════════════════════════
+   MODAL
+══════════════════════════════════════════ */
+const overlay  = document.getElementById('modalOverlay');
+const qtyMinus = document.getElementById('qtyMinus');
+const qtyPlus  = document.getElementById('qtyPlus');
+const qtyVal   = document.getElementById('qtyVal');
+const btnCart  = document.getElementById('modalBtnCart');
+let currentProduct = null;
+
+function closeModal() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+qtyMinus.addEventListener('click', () => { const v = parseInt(qtyVal.value); if (v > 1) qtyVal.value = v - 1; });
+qtyPlus.addEventListener('click',  () => { const v = parseInt(qtyVal.value); if (v < 99) qtyVal.value = v + 1; });
+
+btnCart.addEventListener('click', () => {
+    if (!currentProduct) return;
+    addToCart(currentProduct.nom, currentProduct.prix, currentProduct.img, parseInt(qtyVal.value));
+    closeModal();
+});
+
+document.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('click', function (e) {
+        if (e.target.classList.contains('btn-add')) return;
+
+        const imgEl    = card.querySelector('.product-img-wrap img');
+        const emojiEl  = card.querySelector('.emoji-fallback');
+        const btnAdd   = card.querySelector('.btn-add');
+        const brand    = card.querySelector('.product-brand')?.textContent || '';
+        const name     = card.querySelector('.product-name')?.textContent || '';
+        const rating   = card.querySelector('.product-rating')?.innerHTML || '';
+        const desc     = card.querySelector('.product-desc-full')?.textContent || '';
+        const specsEls = card.querySelectorAll('.spec-tag');
+        const badgeEl  = card.querySelector('.product-badge');
+        const priceMain= card.querySelector('.price-main')?.textContent || '';
+        const priceOld = card.querySelector('.price-old')?.textContent || '';
+        const priceSave= card.querySelector('.price-save')?.textContent || '';
+
+        currentProduct = {
+            nom:  name,
+            prix: parseInt(btnAdd?.dataset.prix) || 0,
+            img:  btnAdd?.dataset.img || ''
+        };
+
+        const imgSide = document.getElementById('modalImgSide');
+        if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+            imgSide.innerHTML = '<img src="' + imgEl.src + '" alt="' + name + '">';
+        } else if (emojiEl) {
+            imgSide.innerHTML = '<div class="modal-emoji">' + emojiEl.textContent + '</div>';
+        } else {
+            imgSide.innerHTML = '<div class="modal-emoji">📦</div>';
+        }
+
+        document.getElementById('modalBadgeRow').innerHTML = badgeEl
+            ? '<span class="product-badge ' + badgeEl.className.replace('product-badge','').trim() + '" style="position:relative;top:0;right:0;">' + badgeEl.textContent + '</span>' : '';
+        document.getElementById('modalBrand').textContent = brand;
+        document.getElementById('modalName').textContent  = name;
+        document.getElementById('modalRating').innerHTML  = rating;
+        document.getElementById('modalDesc').textContent  = desc;
+
+        const modalSpecs = document.getElementById('modalSpecs');
+        modalSpecs.innerHTML = '';
+        specsEls.forEach(s => modalSpecs.appendChild(s.cloneNode(true)));
+
+        let priceHTML = '';
+        if (priceOld)  priceHTML += '<span class="modal-price-old">'  + priceOld  + '</span>';
+        priceHTML += '<span class="modal-price-main">' + priceMain + '</span>';
+        if (priceSave) priceHTML += '<span class="modal-price-save">' + priceSave + '</span>';
+        document.getElementById('modalPriceRow').innerHTML = priceHTML;
+
+        qtyVal.value = 1;
+        document.body.style.overflow = 'hidden';
+        overlay.classList.add('open');
+    });
+});
+</script>
+</body>
+</html>

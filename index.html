@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechShop — Électronique</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="C:\Users\ACER\Desktop\TechShop\style\css01 (1).css">
+</head>
+<body>
+<nav>
+    <a href="index.html" class="logo">Tech<span>Shop</span></a>
+
+    <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="content/Produit.html">Produits</a></li>
+        <li><a href="content/connexion (1).html">Connexion</a></li>
+        <li><a href="content/inscription.html">Inscription</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <a href="content/connexion (1).html" class="btn-login">Se connecter</a>
+        <a href="content/commande.html" class="btn-panier">🛒 Panier <span id="cart-count">0</span></a>
+    </div>
+</nav>
+<section class="hero">
+    <div class="hero-bg"></div>
+
+    <div class="hero-content">
+        <div class="hero-badge">✦ Nouveautés 2026</div>
+
+        <h1 class="hero-title">
+            La tech<br>
+            <span class="v">nouvelle</span><br>
+            <span class="b">génération</span>
+        </h1>
+
+        <p class="hero-desc">
+            PC gaming, smartphones haut de gamme et électroménager connecté au meilleur prix.
+        </p>
+
+        <div class="hero-actions">
+            <a href="content/Produit.html" class="btn-primary">Explorer les produits →</a>
+            <a href="content/Produit.html" class="btn-outline">Nos catégories</a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <div class="stat-num">500+</div>
+                <div class="stat-label">Produits</div>
+            </div>
+
+            <div>
+                <div class="stat-num">10K+</div>
+                <div class="stat-label">Clients</div>
+            </div>
+
+            <div>
+                <div class="stat-num">24/7</div>
+                <div class="stat-label">Support</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="categories">
+    <div class="section-header">
+        <h2 class="section-title">Nos Catégories</h2>
+    </div>
+
+    <div class="cat-grid">
+
+        <div class="cat-card pc">
+            <div class="cat-emoji">💻</div>
+            <div class="cat-name">PC & Ordinateurs</div>
+            <div class="cat-desc">Laptops, gaming, accessoires</div>
+            <a href="content/Produit.html">Explorer →</a>
+        </div>
+
+        <div class="cat-card phones">
+            <div class="cat-emoji">📱</div>
+            <div class="cat-name">Téléphones</div>
+            <div class="cat-desc">Smartphones dernière génération</div>
+            <a href="content/Produit.html">Explorer →</a>
+        </div>
+
+        <div class="cat-card electro">
+            <div class="cat-emoji">🏠</div>
+            <div class="cat-name">Électroménager</div>
+            <div class="cat-desc">Maison connectée moderne</div>
+            <a href="content/Produit.html">Explorer →</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">Produits Vedettes</h2>
+    </div>
+
+    <div class="products-grid">
+        <img src="images/imag1.png">
+    </div>
+</section>
+
+<div class="promo-banner">
+    <div>
+        <h2>Jusqu'à -30%</h2>
+        <p>Offres limitées 2026</p>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 TechShop — Tous droits réservés</p>
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem('techshop-cart') || '[]');
+
+function updateCount(){
+    document.getElementById("cart-count").textContent = cart.length;
+}
+
+function addToCart(nom, prix, img){
+    cart.push({ nom, prix, img });
+    localStorage.setItem('techshop-cart', JSON.stringify(cart));
+    updateCount();
+    const btn = event.target;
+    btn.textContent = '✓';
+    btn.style.background = 'linear-gradient(135deg,#00d4ff,#a855f7)';
+    setTimeout(() => { btn.textContent = '+'; btn.style.background = ''; }, 1000);
+}
+
+updateCount();
+</script>
+
+</body>
+</html>

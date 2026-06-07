@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechShop — Mon Panier</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root{ --violet:#a855f7; --blue:#00d4ff; --pink:#ff3c7e; }
+        *{ margin:0; padding:0; box-sizing:border-box; }
+        html{ scroll-behavior:smooth; }
+        body{
+            font-family:'DM Sans',sans-serif;
+            color:white;
+            min-height:100vh;
+            background-image:
+                linear-gradient(rgba(5,5,16,0.85),rgba(5,5,16,0.95)),
+                url("../yayayou.png");
+            background-size:cover;
+            background-position:center;
+            background-attachment:fixed;
+        }
+        body::before{
+            content:'';
+            position:fixed;
+            inset:0;
+            z-index:-1;
+            pointer-events:none;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(168,85,247,0.15), transparent 35%),
+                radial-gradient(circle at 80% 80%, rgba(0,212,255,0.10), transparent 35%);
+        }
+        nav{
+            background:rgba(5,5,16,0.75);
+            backdrop-filter:blur(25px);
+            border-bottom:1px solid rgba(0,212,255,0.15);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 40px;
+            position:sticky;
+            top:0;
+            z-index:100;
+            width:100%;
+        }
+        .logo{ text-decoration:none; font-size:28px; font-weight:800; color:white; font-family:'Syne',sans-serif; }
+        .logo span{ color:#00d4ff; text-shadow:0 0 15px rgba(0,212,255,.7); }
+        .btn-retour{
+            display:flex; align-items:center; gap:8px;
+            text-decoration:none; color:white;
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(255,255,255,0.15);
+            padding:10px 18px; border-radius:12px;
+            font-weight:500; transition:0.3s;
+        }
+        .btn-retour:hover{ border-color:#00d4ff; color:#00d4ff; }
+        .container{ max-width:1100px; margin:0 auto; padding:60px 40px; }
+        .page-title{ font-family:'Syne',sans-serif; font-size:48px; font-weight:800; margin-bottom:8px; }
+        .page-title span{ color:#00d4ff; }
+        .page-sub{ color:#9ca3af; margin-bottom:50px; font-size:16px; }
+        .panier-layout{ display:grid; grid-template-columns:1fr 360px; gap:30px; align-items:start; }
+        .panier-liste{ display:flex; flex-direction:column; gap:16px; }
+        .panier-vide{
+            background:rgba(12,12,25,0.75);
+            border:1px solid rgba(168,85,247,0.15);
+            border-radius:24px;
+            padding:80px 40px;
+            text-align:center;
+        }
+        .panier-vide .icon{ font-size:64px; margin-bottom:20px; }
+        .panier-vide h2{ font-size:24px; margin-bottom:12px; font-family:'Syne',sans-serif; }
+        .panier-vide p{ color:#9ca3af; margin-bottom:30px; }
+        .btn-shop{
+            display:inline-block;
+            background:linear-gradient(135deg,#a855f7,#ff3c7e,#00d4ff);
+            color:white; padding:14px 28px;
+            border-radius:14px; text-decoration:none;
+            font-weight:700; transition:0.3s;
+        }
+        .btn-shop:hover{ transform:translateY(-3px); }
+        .item-card{
+            background:rgba(12,12,25,0.75);
+            border:1px solid rgba(168,85,247,0.15);
+            backdrop-filter:blur(20px);
+            border-radius:20px;
+            padding:20px 24px;
+            display:flex;
+            align-items:center;
+            gap:20px;
+            transition:0.3s;
+        }
+        .item-card:hover{ border-color:rgba(0,212,255,0.3); box-shadow:0 0 20px rgba(0,212,255,0.1); }
+        .item-img{
+            width:85px;
+            height:85px;
+            background:#0a0a1a;
+            border:1px solid rgba(168,85,247,0.2);
+            border-radius:14px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+            flex-shrink:0;
+        }
+        .item-img img{
+            width:100%;
+            height:100%;
+            object-fit:contain;
+        }
+        .item-img .fallback{ font-size:32px; }
+        .item-info{ flex:1; }
+        .item-nom{ font-size:17px; font-weight:700; margin-bottom:4px; }
+        .item-prix{ color:#00d4ff; font-size:15px; font-weight:600; }
+        .item-qty{ display:flex; align-items:center; gap:10px; }
+        .qty-btn{
+            width:32px; height:32px;
+            border:1px solid rgba(255,255,255,0.2);
+            background:rgba(255,255,255,0.05);
+            color:white; border-radius:8px;
+            font-size:18px; cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+            transition:0.2s;
+        }
+        .qty-btn:hover{ border-color:#00d4ff; color:#00d4ff; }
+        .qty-val{ font-size:16px; font-weight:700; min-width:20px; text-align:center; }
+        .item-total{ font-size:18px; font-weight:700; min-width:110px; text-align:right; }
+        .btn-suppr{
+            background:rgba(255,60,126,0.1);
+            border:1px solid rgba(255,60,126,0.25);
+            color:#ff3c7e; border-radius:10px;
+            width:36px; height:36px;
+            cursor:pointer; font-size:16px;
+            display:flex; align-items:center; justify-content:center;
+            transition:0.2s; flex-shrink:0;
+        }
+        .btn-suppr:hover{ background:rgba(255,60,126,0.25); }
+        .resume{
+            background:rgba(12,12,25,0.85);
+            border:1px solid rgba(168,85,247,0.2);
+            backdrop-filter:blur(20px);
+            border-radius:24px;
+            padding:28px;
+            position:sticky;
+            top:100px;
+        }
+        .resume h2{ font-family:'Syne',sans-serif; font-size:22px; margin-bottom:24px; }
+        .resume-ligne{
+            display:flex; justify-content:space-between;
+            padding:12px 0;
+            border-bottom:1px solid rgba(255,255,255,0.06);
+            font-size:15px; color:#bdbdbd;
+        }
+        .resume-ligne.total{ border-bottom:none; margin-top:8px; font-size:20px; font-weight:700; color:white; }
+        .resume-ligne.total span:last-child{ color:#00d4ff; }
+        .promo-bloc{ margin:20px 0; }
+        .promo-bloc label{ font-size:13px; color:#9ca3af; display:block; margin-bottom:8px; }
+        .promo-input-wrap{ display:flex; gap:8px; }
+        .promo-input{
+            flex:1; background:rgba(255,255,255,0.06);
+            border:1px solid rgba(255,255,255,0.15);
+            border-radius:10px; padding:10px 14px;
+            color:white; font-size:14px;
+            outline:none; transition:0.2s;
+        }
+        .promo-input:focus{ border-color:#a855f7; }
+        .promo-input::placeholder{ color:#666; }
+        .btn-promo{
+            background:rgba(168,85,247,0.2);
+            border:1px solid rgba(168,85,247,0.4);
+            color:#a855f7; border-radius:10px;
+            padding:10px 16px; cursor:pointer;
+            font-weight:600; font-size:13px; transition:0.2s;
+        }
+        .btn-promo:hover{ background:rgba(168,85,247,0.35); }
+        .btn-commander{
+            width:100%;
+            background:linear-gradient(135deg,#a855f7,#ff3c7e,#00d4ff);
+            color:white; border:none;
+            padding:16px; border-radius:14px;
+            font-size:16px; font-weight:700;
+            cursor:pointer; transition:0.3s;
+            margin-top:20px;
+        }
+        .btn-commander:hover{ transform:translateY(-3px); box-shadow:0 8px 30px rgba(168,85,247,0.4); }
+        .btn-commander:disabled{ opacity:0.4; cursor:not-allowed; transform:none; }
+        .secure-note{ text-align:center; font-size:12px; color:#555; margin-top:14px; }
+        .toast{
+            position:fixed; bottom:30px; right:30px;
+            background:rgba(12,12,25,0.95);
+            border:1px solid rgba(0,212,255,0.4);
+            color:white; padding:14px 22px;
+            border-radius:14px; font-size:14px;
+            transform:translateY(80px); opacity:0;
+            transition:0.4s; z-index:999;
+            box-shadow:0 0 20px rgba(0,212,255,0.2);
+        }
+        .toast.show{ transform:translateY(0); opacity:1; }
+        @media(max-width:768px){
+            .panier-layout{ grid-template-columns:1fr; }
+            .resume{ position:static; }
+            .container{ padding:40px 20px; }
+            nav{ padding:16px 20px; }
+            .page-title{ font-size:32px; }
+            .item-total{ min-width:80px; font-size:15px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="../index.html" class="logo">Tech<span>Shop</span></a>
+    <a href="../index.html" class="btn-retour">← Continuer mes achats</a>
+</nav>
+
+<div class="container">
+    <h1 class="page-title">Mon <span>Panier</span></h1>
+    <p class="page-sub" id="nb-articles">Chargement...</p>
+
+    <div class="panier-layout">
+        <div class="panier-liste" id="liste"></div>
+
+        <div class="resume">
+            <h2>Résumé</h2>
+            <div class="resume-ligne"><span>Sous-total</span><span id="r-sous-total">0 DA</span></div>
+            <div class="resume-ligne"><span>Livraison</span><span id="r-livraison">Gratuite</span></div>
+            <div class="resume-ligne"><span>Réduction</span><span id="r-reduction" style="color:#a855f7">-0 DA</span></div>
+            <div class="promo-bloc">
+                <label>Code promo</label>
+                <div class="promo-input-wrap">
+                    <input class="promo-input" type="text" id="promo-input" placeholder="Ex: TECH10">
+                    <button class="btn-promo" onclick="appliquerPromo()">OK</button>
+                </div>
+                <div id="promo-msg" style="font-size:12px;margin-top:6px;"></div>
+            </div>
+            <div class="resume-ligne total"><span>Total</span><span id="r-total">0 DA</span></div>
+            <button class="btn-commander" id="btn-commander" onclick="commander()">Passer la commande →</button>
+            <p class="secure-note">🔒 Paiement 100% sécurisé</p>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CODES_PROMO = { 'TECH10': 10, 'SHOP20': 20, 'VIP30': 30 };
+let reduction = 0;
+
+function getCart(){ return JSON.parse(localStorage.getItem('techshop-cart') || '[]'); }
+function saveCart(cart){ localStorage.setItem('techshop-cart', JSON.stringify(cart)); }
+function formatPrix(n){ return n.toLocaleString('fr-FR') + ' DA'; }
+
+function grouper(cart){
+    const map = {};
+    cart.forEach(item => {
+        const k = item.nom + '||' + item.prix;
+        if(map[k]) map[k].qty++;
+        else map[k] = { nom: item.nom, prix: item.prix, img: item.img || '', qty: 1 };
+    });
+    return Object.values(map);
+}
+
+function imgHtml(img, nom){
+    if(img){
+        return `<img src="../${img}" alt="${nom}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                <span class="fallback" style="display:none">📦</span>`;
+    }
+    return `<span class="fallback">📦</span>`;
+}
+
+function render(){
+    const cart = getCart();
+    const liste = document.getElementById('liste');
+    const grouped = grouper(cart);
+
+    if(grouped.length === 0){
+        liste.innerHTML = `
+            <div class="panier-vide">
+                <div class="icon">🛒</div>
+                <h2>Votre panier est vide</h2>
+                <p>Découvrez nos produits et ajoutez vos favoris</p>
+                <a href="../html01.html" class="btn-shop">Explorer les produits →</a>
+            </div>`;
+        document.getElementById('nb-articles').textContent = '0 article';
+        document.getElementById('btn-commander').disabled = true;
+        majResume(grouped);
+        return;
+    }
+
+    const total = grouped.reduce((s,i) => s + i.qty, 0);
+    document.getElementById('nb-articles').textContent = total + ' article' + (total > 1 ? 's' : '') + ' dans votre panier';
+    document.getElementById('btn-commander').disabled = false;
+
+    liste.innerHTML = grouped.map(item => `
+        <div class="item-card">
+            <div class="item-img">${imgHtml(item.img, item.nom)}</div>
+            <div class="item-info">
+                <div class="item-nom">${item.nom}</div>
+                <div class="item-prix">${formatPrix(item.prix)} / unité</div>
+            </div>
+            <div class="item-qty">
+                <button class="qty-btn" onclick="changerQty('${item.nom}',${item.prix},'${item.img}',-1)">−</button>
+                <span class="qty-val">${item.qty}</span>
+                <button class="qty-btn" onclick="changerQty('${item.nom}',${item.prix},'${item.img}',+1)">+</button>
+            </div>
+            <div class="item-total">${formatPrix(item.prix * item.qty)}</div>
+            <button class="btn-suppr" onclick="supprimer('${item.nom}',${item.prix})" title="Supprimer">✕</button>
+        </div>
+    `).join('');
+
+    majResume(grouped);
+}
+
+function majResume(grouped){
+    const sousTotal = grouped.reduce((s,i) => s + i.prix * i.qty, 0);
+    const reduc = Math.round(sousTotal * reduction / 100);
+    const total = sousTotal - reduc;
+    document.getElementById('r-sous-total').textContent = formatPrix(sousTotal);
+    document.getElementById('r-reduction').textContent = '-' + formatPrix(reduc);
+    document.getElementById('r-total').textContent = formatPrix(total);
+    document.getElementById('r-livraison').textContent = sousTotal > 50000 ? 'Gratuite ✓' : '500 DA';
+}
+
+function changerQty(nom, prix, img, delta){
+    let cart = getCart();
+    if(delta > 0){
+        cart.push({ nom, prix, img });
+    } else {
+        const idx = cart.findIndex(i => i.nom === nom && i.prix === prix);
+        if(idx !== -1) cart.splice(idx, 1);
+    }
+    saveCart(cart);
+    render();
+}
+
+function supprimer(nom, prix){
+    let cart = getCart().filter(i => !(i.nom === nom && i.prix === prix));
+    saveCart(cart);
+    render();
+    showToast('🗑 ' + nom + ' retiré du panier');
+}
+
+function appliquerPromo(){
+    const code = document.getElementById('promo-input').value.trim().toUpperCase();
+    const msg = document.getElementById('promo-msg');
+    if(CODES_PROMO[code]){
+        reduction = CODES_PROMO[code];
+        msg.style.color = '#00d4ff';
+        msg.textContent = '✓ Code appliqué : -' + reduction + '%';
+        render();
+        showToast('🎉 Réduction de ' + reduction + '% appliquée !');
+    } else {
+        msg.style.color = '#ff3c7e';
+        msg.textContent = '✗ Code invalide';
+    }
+}
+
+function commander(){
+    if(getCart().length === 0) return;
+    showToast('✅ Commande envoyée ! Merci pour votre achat.');
+    setTimeout(() => { localStorage.removeItem('techshop-cart'); render(); }, 2000);
+}
+
+function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+render();
+</script>
+</body>
+</html>
